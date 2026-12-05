@@ -88,7 +88,7 @@ document.addEventListener('DOMContentLoaded', function () {
       'images/editorial/editorial-05.webp',
       'images/editorial/editorial-02.webp',
       'images/editorial/editorial-11.webp',
-      'images/stills/still-09.webp',
+      'images/stills/still-06.webp',
       'images/editorial/editorial-14.webp',
       'images/stills/still-01.webp'
     ];

@@ -88,9 +88,6 @@ button { color: inherit; font: inherit; }
 .video-slide { position: absolute; inset: 0; opacity: 0; transition: opacity .6s ease; }
 .video-slide.active { opacity: 1; }
 .video-slide video { width: 100%; height: 100%; object-fit: cover; }
-.video-overlay { position: absolute; z-index: 2; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: rgba(255,255,255,.9); pointer-events: none; text-align: center; text-shadow: 0 2px 25px #000; }
-.video-overlay span { font-size: .48rem; letter-spacing: .4em; }
-.video-overlay strong { font-family: var(--serif); font-size: clamp(1.7rem, 3vw, 3.2rem); font-weight: 400; letter-spacing: .03em; }
 .video-controls { position: absolute; z-index: 3; right: 10px; bottom: 9px; display: flex; align-items: center; gap: 8px; color: #fff; }
 .video-controls span { font-size: .48rem; letter-spacing: .14em; }
 .slide-button { width: 28px; height: 28px; padding: 0; border: 1px solid rgba(255,255,255,.45); border-radius: 50%; background: rgba(0,0,0,.25); font-size: .7rem; cursor: pointer; }

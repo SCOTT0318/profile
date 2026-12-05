@@ -32,15 +32,6 @@
           "title": "자유연기 도어락 - 수위",
           "duration": "2:23",
           "size": "wide"
-        },
-        {
-          "type": "video",
-          "src": "videos/gallery/free-doctor-reenactment.mp4",
-          "poster": "images/videos/free-doctor-reenactment.jpg",
-          "alt": "프리한 닥터 재연 배우 영상 클립",
-          "title": "프리한 닥터 재연 배우",
-          "duration": "1:57",
-          "size": "wide"
         }
       ]
     },
@@ -323,71 +314,8 @@
           "height": 2400
         },
         {
-          "src": "images/stills/still-03.webp",
-          "alt": "실내에서 박수치는 장면",
-          "size": "wide",
-          "width": 1600,
-          "height": 739
-        },
-        {
-          "src": "images/stills/still-05.webp",
-          "alt": "음료를 마시는 캐주얼한 현장 컷",
-          "size": "wide",
-          "width": 1600,
-          "height": 739
-        },
-        {
           "src": "images/stills/still-06.webp",
           "alt": "음료를 들고 있는 현장 컷",
-          "size": "wide",
-          "width": 1600,
-          "height": 739
-        },
-        {
-          "src": "images/stills/still-07.webp",
-          "alt": "식당에서 마주 앉은 장면",
-          "size": "wide",
-          "width": 1600,
-          "height": 739
-        },
-        {
-          "src": "images/stills/still-09.webp",
-          "alt": "드라마 자막이 있는 역 장면",
-          "size": "wide",
-          "width": 1600,
-          "height": 739
-        },
-        {
-          "src": "images/stills/still-11.webp",
-          "alt": "역에서 대화하는 드라마 장면",
-          "size": "wide",
-          "width": 1600,
-          "height": 739
-        },
-        {
-          "src": "images/stills/still-13.webp",
-          "alt": "차량 안에서 촬영 중인 장면",
-          "size": "wide",
-          "width": 1600,
-          "height": 739
-        },
-        {
-          "src": "images/stills/still-14.webp",
-          "alt": "다리 위에서 안아주는 장면",
-          "size": "wide",
-          "width": 1600,
-          "height": 739
-        },
-        {
-          "src": "images/stills/still-15.webp",
-          "alt": "인터뷰 느낌의 화면 캡처",
-          "size": "wide",
-          "width": 1600,
-          "height": 739
-        },
-        {
-          "src": "images/stills/still-20.webp",
-          "alt": "차량 안의 세 인물 장면",
           "size": "wide",
           "width": 1600,
           "height": 739
