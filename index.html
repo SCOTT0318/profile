@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="배우 이주호의 프로필, 출연 경력, 쇼릴과 포트폴리오" />
     <title>배우 이주호</title>
-    <link rel="stylesheet" href="assets/css/main.css?v=20260908" />
-    <link rel="stylesheet" href="assets/css/mobile.css?v=20260908" />
+    <link rel="stylesheet" href="assets/css/main.css?v=20261205-profile" />
+    <link rel="stylesheet" href="assets/css/mobile.css?v=20261205-profile" />
   </head>
   <body class="is-preload profile-page">
     <header class="site-header">
@@ -17,12 +17,13 @@
         <a class="is-current" href="index.html">Profile</a>
         <a href="gallery.html">Gallery</a>
       </nav>
-      <a class="header-contact" data-link="email">Contact</a>
+      <a class="header-contact" href="mailto:wnghj2@naver.com" data-link="email">Contact</a>
     </header>
 
+    <!-- Keep the fallback content in sync with the JSON used by the profile renderer. -->
     <main class="profile-sheet" id="top">
       <section class="portrait-panel" aria-labelledby="profile-name">
-        <img data-profile-src="heroImage" alt="배우 이주호 프로필 사진" />
+        <img src="images/profile/profile-intense-01.webp" data-profile-src="heroImage" alt="배우 이주호 프로필 사진" />
         <div class="portrait-shade"></div>
         <div class="portrait-index" aria-hidden="true">01 <span>/</span> 02</div>
         <div class="portrait-credit">ACTOR PROFILE · SEOUL</div>
@@ -32,27 +33,96 @@
         <div class="profile-intro">
           <p class="eyebrow">Actor · Model</p>
           <div class="name-lockup">
-            <h1 id="profile-name" data-profile="heroName"></h1>
+            <h1 id="profile-name" data-profile="heroName">이주호</h1>
             <p>LEE<br />JUHO</p>
           </div>
-          <p class="profile-statement" data-profile="about.headline"></p>
-          <p class="profile-summary" data-profile="heroBio"></p>
+          <p class="profile-statement" data-profile="about.headline">눈빛이 살아있는, 진정성 있는 배우입니다.</p>
+          <p class="profile-summary" data-profile="heroBio">눈빛이 살아있는 진정성 있는 배우입니다. 무대에서 쌓은 감각을 바탕으로 매체 연기까지 꾸준히 도전하고 있습니다.</p>
         </div>
 
         <div class="profile-quickview" aria-label="프로필 핵심 정보">
           <section class="info-block facts-block">
             <div class="block-heading"><span>01</span><h2>Profile</h2></div>
-            <dl class="about-facts" data-profile-list="facts"></dl>
+            <dl class="about-facts" data-profile-list="facts">
+              <dt>이름</dt>
+              <dd>이주호 (Lee Juho)</dd>
+              <dt>생년월일</dt>
+              <dd>1996. 07. 10</dd>
+              <dt>직업</dt>
+              <dd>배우 · 모델</dd>
+              <dt>소속</dt>
+              <dd>프리랜서</dd>
+            </dl>
           </section>
 
           <section class="info-block career-block">
             <div class="block-heading"><span>02</span><h2>Selected Works</h2></div>
-            <ul class="experience" data-profile-list="experiences"></ul>
+            <ul class="experience" data-profile-list="experiences">
+              <li>
+                <span class="ex-year">무대</span>
+                <span class="ex-type">뮤지컬</span>
+                <span class="ex-title">런던레코드</span>
+                <span class="ex-role">멀티</span>
+              </li>
+              <li>
+                <span class="ex-year">무대</span>
+                <span class="ex-type">뮤지컬</span>
+                <span class="ex-title">늦은 봄날</span>
+                <span class="ex-role">주연</span>
+              </li>
+              <li>
+                <span class="ex-year">무대</span>
+                <span class="ex-type">뮤지컬</span>
+                <span class="ex-title">언제는 행복하지 않은 순간이 있었나요</span>
+                <span class="ex-role">주연</span>
+              </li>
+              <li>
+                <span class="ex-year">활동</span>
+                <span class="ex-type">무대</span>
+                <span class="ex-title">뮤지컬 제작사 활동</span>
+                <span class="ex-role">2년 반</span>
+              </li>
+              <li>
+                <span class="ex-year">현재</span>
+                <span class="ex-type">매체</span>
+                <span class="ex-title">영화 · 드라마</span>
+                <span class="ex-role">도전 중</span>
+              </li>
+            </ul>
           </section>
 
           <section class="info-block skills-block">
             <div class="block-heading"><span>03</span><h2>Specialties</h2></div>
-            <div class="skill-groups" data-profile-list="skills"></div>
+            <div class="skill-groups" data-profile-list="skills">
+              <div class="skill-group">
+                <h3>액션 / 운동</h3>
+                <ul class="chips">
+                  <li>태권도</li>
+                  <li>맨몸운동</li>
+                  <li>간단한 아크로바틱</li>
+                </ul>
+              </div>
+              <div class="skill-group">
+                <h3>노래 / 댄스</h3>
+                <ul class="chips">
+                  <li>발라드</li>
+                  <li>현대무용</li>
+                  <li>K-POP 댄스</li>
+                </ul>
+              </div>
+              <div class="skill-group">
+                <h3>악기</h3>
+                <ul class="chips">
+                  <li>기타 — 간단한 코드진행 반주</li>
+                </ul>
+              </div>
+              <div class="skill-group">
+                <h3>기타</h3>
+                <ul class="chips">
+                  <li>운전면허 1종 보통</li>
+                </ul>
+              </div>
+            </div>
           </section>
         </div>
 
@@ -79,17 +149,27 @@
             <div class="gallery-card-copy">
               <p class="eyebrow">Page 02</p>
               <h2 id="gallery-title">Portfolio<br /><em>Gallery</em></h2>
-              <a class="text-link" data-link="filmography">전체 작품 보기 <span>↗</span></a>
+              <a class="text-link" href="gallery.html" data-link="filmography">전체 작품 보기 <span>↗</span></a>
             </div>
-            <div class="gallery-preview" data-gallery-preview></div>
+            <div class="gallery-preview" data-gallery-preview>
+              <a class="gallery-preview-card" href="images/editorial/editorial-05.webp" data-gallery-image>
+                <img src="images/editorial/editorial-05.webp" alt="푸른 톤의 실내 포트레이트" loading="lazy" />
+              </a>
+              <a class="gallery-preview-card" href="images/editorial/editorial-02.webp" data-gallery-image>
+                <img src="images/editorial/editorial-02.webp" alt="잔디 위에 누워 웃는 커플 장면" loading="lazy" />
+              </a>
+              <a class="gallery-preview-card" href="images/editorial/editorial-11.webp" data-gallery-image>
+                <img src="images/editorial/editorial-11.webp" alt="강한 조명 아래 붉은 톤의 투샷" loading="lazy" />
+              </a>
+            </div>
           </section>
         </div>
 
         <footer class="profile-footer" id="contact">
           <p><span>CASTING &amp; COLLABORATION</span> 좋은 장면을 함께 만들고 싶습니다.</p>
           <div class="contact-links">
-            <a data-link="email"><span>Email</span><strong data-profile="contact.email"></strong></a>
-            <a data-link="instagram" target="_blank" rel="noopener"><span>Instagram</span><strong data-profile="contact.instagram"></strong></a>
+            <a href="mailto:wnghj2@naver.com" data-link="email"><span>Email</span><strong data-profile="contact.email">wnghj2@naver.com</strong></a>
+            <a href="https://instagram.com/juho_lee.k" data-link="instagram" target="_blank" rel="noopener"><span>Instagram</span><strong data-profile="contact.instagram">@juho_lee.k</strong></a>
           </div>
           <small>© 2026 LEE JUHO</small>
         </footer>

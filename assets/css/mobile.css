@@ -6,7 +6,7 @@
   .profile-intro { grid-template-columns: 1fr; grid-template-areas: "eyebrow" "name" "statement" "summary"; }
   .name-lockup h1 { font-size: clamp(4rem, 9vw, 6rem); }
   .profile-statement { margin-top: 18px; }
-  .profile-quickview { grid-template-columns: 1fr 1fr; }
+  .profile-quickview { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
   .skills-block { grid-column: 1 / -1; }
   .skill-groups { grid-template-columns: repeat(4, 1fr); }
   .profile-media { grid-template-columns: 1fr; }
@@ -37,12 +37,12 @@
   .about-facts { gap-block: 8px; }
   .about-facts dt, .experience .ex-year, .experience .ex-type { font-size: .59rem; }
   .about-facts dd, .experience li { font-size: .69rem; }
-  .experience li { grid-template-columns: 40px 52px minmax(0, 1fr) auto; padding: 7px 0; }
+  .experience li { padding: 7px 0; }
   .skill-groups { grid-template-columns: repeat(2, 1fr); gap: 14px 20px; }
   .skill-group h3 { font-size: .55rem; }
   .chips li { font-size: .66rem; }
   .profile-media { gap: 10px; padding: 22px 0; }
-  .video-slider, .gallery-card { height: auto; aspect-ratio: 16 / 10; }
+  .video-slider, .profile-media .gallery-card { height: auto; aspect-ratio: 16 / 10; }
   .gallery-card-copy { width: 65%; padding: 20px; }
   .gallery-preview-card:nth-child(3) { display: none; }
   .gallery-preview { grid-template-columns: repeat(2, 1fr); }
@@ -56,12 +56,10 @@
 @media (max-width: 420px) {
   .portrait-panel { height: 62svh; min-height: 430px; }
   .profile-content { padding-inline: 18px; }
-  .name-lockup h1 { font-size: 4.75rem; }
+  .name-lockup h1 { font-size: clamp(3.65rem, 19vw, 4.75rem); }
   .profile-statement { font-size: 1.35rem; }
-  .experience li { grid-template-columns: 38px 46px minmax(0, 1fr); }
-  .experience .ex-role { display: none; }
   .video-slider { aspect-ratio: 4 / 3; }
-  .gallery-card { aspect-ratio: 4 / 3; }
+  .profile-media .gallery-card { aspect-ratio: 4 / 3; }
   .gallery-card-copy { width: 72%; padding: 18px; }
   .gallery-card-copy h2 { font-size: 2rem; }
 }

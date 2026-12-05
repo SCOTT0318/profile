@@ -26,12 +26,16 @@ document.addEventListener('DOMContentLoaded', function () {
     const prevBtn = document.querySelector('.media-prev');
     const nextBtn = document.querySelector('.media-next');
     let currentVideoIndex = -1;
+    let closeTimer;
 
     function showModal() {
       if (!modal) return;
+      clearTimeout(closeTimer);
       modal.style.display = 'flex';
       modal.setAttribute('aria-hidden', 'false');
-      setTimeout(() => modal.classList.add('open'), 10);
+      setTimeout(() => {
+        if (modal.getAttribute('aria-hidden') === 'false') modal.classList.add('open');
+      }, 10);
       document.body.style.overflow = 'hidden';
     }
 
@@ -77,14 +81,15 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function closeModal() {
-      if (!modal) return;
+      if (!modal || modal.getAttribute('aria-hidden') === 'true') return;
       modal.classList.remove('open');
-      modal.classList.remove('is-video');
       modal.setAttribute('aria-hidden', 'true');
+      currentVideoIndex = -1;
       document.body.style.overflow = '';
       if (modalVideo) modalVideo.pause();
-      setTimeout(() => {
+      closeTimer = setTimeout(() => {
         modal.style.display = 'none';
+        modal.classList.remove('is-video');
         if (modalImg) modalImg.src = '';
         if (modalPlayer) modalPlayer.hidden = true;
         if (modalVideo) {
@@ -92,7 +97,6 @@ document.addEventListener('DOMContentLoaded', function () {
           modalVideo.removeAttribute('poster');
           modalVideo.load();
         }
-        currentVideoIndex = -1;
       }, 220);
     }
 
@@ -122,7 +126,9 @@ document.addEventListener('DOMContentLoaded', function () {
     if (closeBtn) closeBtn.addEventListener('click', closeModal);
     if (prevBtn) prevBtn.addEventListener('click', () => moveVideo(-1));
     if (nextBtn) nextBtn.addEventListener('click', () => moveVideo(1));
-    window.addEventListener('click', event => { if (event.target === modal) closeModal(); });
+    modal?.addEventListener('click', event => {
+      if (event.target === modal || event.target.classList.contains('media-modal-frame')) closeModal();
+    });
     window.addEventListener('keydown', event => {
       if (event.key === 'Escape') closeModal();
       if (event.key === 'ArrowLeft') moveVideo(-1);
@@ -170,9 +176,13 @@ document.addEventListener('DOMContentLoaded', function () {
       `;
     }
 
+    const dimensions = Number.isInteger(item.width) && Number.isInteger(item.height)
+      ? ` width="${item.width}" height="${item.height}"`
+      : '';
+
     return `
       <a class="image gallery-card${sizeClass}" href="${escapeHtml(item.src)}" data-gallery-image>
-        <img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.alt)}" loading="lazy" />
+        <img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.alt)}"${dimensions} loading="lazy" />
         <span class="gallery-card-meta">
           <span>${escapeHtml(section.kicker)}</span>
           <strong>${index}</strong>
@@ -184,7 +194,8 @@ document.addEventListener('DOMContentLoaded', function () {
   function renderGallery(data) {
     const galleryRoot = document.querySelector('[data-gallery]');
     const filterRoot = document.querySelector('[data-gallery-filters]');
-    if (!galleryRoot || !Array.isArray(data.sections)) return;
+    if (!galleryRoot) return;
+    if (!Array.isArray(data?.sections)) throw new Error('Gallery sections are missing.');
 
     const totalCount = data.sections.reduce((sum, section) => sum + ((section.items || []).length), 0);
 
@@ -222,6 +233,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function bindFilters(filterRoot, galleryRoot) {
     if (!filterRoot || !galleryRoot) return;
+    const collection = galleryRoot.closest('.gallery-collection');
 
     filterRoot.addEventListener('click', event => {
       const button = event.target.closest('[data-gallery-filter]');
@@ -240,16 +252,41 @@ document.addEventListener('DOMContentLoaded', function () {
         section.hidden = !isVisible;
         section.classList.toggle('is-hidden', !isVisible);
       });
+
+      if (collection?.getBoundingClientRect().top < 0) {
+        collection.scrollIntoView({ behavior: 'instant', block: 'start' });
+      }
     });
   }
 
-  fetch('data/gallery.json')
-    .then(response => {
-      if (!response.ok) throw new Error('Gallery data could not be loaded.');
-      return response.json();
-    })
+  function loadLocalGallery() {
+    return new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'data/gallery-local.js';
+      script.onload = () => resolve(window.localGalleryData);
+      script.onerror = () => reject(new Error('Local gallery data could not be loaded.'));
+      document.head.appendChild(script);
+    });
+  }
+
+  const galleryData = window.location.protocol === 'file:'
+    ? loadLocalGallery()
+    : fetch('data/gallery.json')
+      .then(response => {
+        if (!response.ok) throw new Error('Gallery data could not be loaded.');
+        return response.json();
+      })
+      .catch(loadLocalGallery);
+
+  galleryData
     .then(renderGallery)
-    .catch(() => {});
+    .catch(() => {
+      const status = document.querySelector('[data-gallery-status]');
+      if (!status) return;
+      status.hidden = false;
+      status.textContent = '갤러리를 불러오지 못했습니다. 페이지를 새로고침해 주세요.';
+    });
 
   setupModal();
+  document.body.classList.remove('is-preload');
 });
