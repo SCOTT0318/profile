@@ -2,7 +2,7 @@
 
 ## Project Structure & Module Organization
 
-This repository is a static actor portfolio that uses Vite for local development and production builds.
+This repository is a static actor portfolio. GitHub Pages serves the repository root, and Vite provides a server for local development.
 
 - `index.html` is the main profile page; `gallery.html` is the full gallery.
 - `assets/css/` contains shared, gallery, and mobile styles.
@@ -12,7 +12,7 @@ This repository is a static actor portfolio that uses Vite for local development
 
 Keep content in JSON when an existing `data-*` binding supports it. Keep page structure in HTML and behavior in the corresponding JavaScript file.
 
-## Build, Test, and Development Commands
+## Development and Test Commands
 
 From the repository root, install dependencies and start Vite.
 
@@ -21,7 +21,7 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:5173/` to verify the profile and gallery. Both pages also have fallback content for opening the HTML files directly. Run `npm run build` to generate `dist/` and `npm run preview` to serve that build.
+Open `http://localhost:5173/` to verify the profile and gallery. Both pages also have fallback content for opening the HTML files directly. Keep runtime URLs relative to support the GitHub Pages `/profile/` path.
 
 Run these checks before committing.
 

@@ -2,9 +2,7 @@
   "name": "lee-juho-profile",
   "private": true,
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "dev": "vite"
   },
   "engines": {
     "node": "^20.19.0 || >=22.12.0"

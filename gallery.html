@@ -1,64 +1,61 @@
-<!DOCTYPE HTML>
-
+<!doctype html>
 <html lang="ko">
-	<head>
-		<title>이주호 — Gallery</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<link rel="stylesheet" href="assets/css/main.css?v=20261205-gallery" />
-		<link rel="stylesheet" href="assets/css/mobile.css?v=20261205-gallery" />
-		<link rel="stylesheet" href="assets/css/gallery.css?v=20261205-grid" />
-	</head>
-	<body class="is-preload gallery-page">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="배우 이주호의 연기 영상, 프로필 사진과 현장 스틸" />
+    <title>갤러리 — 배우 이주호</title>
+    <link rel="stylesheet" href="assets/css/main.css?v=20261205-static" />
+    <link rel="stylesheet" href="assets/css/mobile.css?v=20261205-static" />
+    <link rel="stylesheet" href="assets/css/gallery.css?v=20261205-video-placement" />
+  </head>
+  <body class="is-preload gallery-page">
+    <header class="site-header">
+      <a class="wordmark" href="index.html" aria-label="이주호 프로필로 돌아가기">
+        <span>LEE JUHO</span><small>ACTOR</small>
+      </a>
+      <nav aria-label="주 메뉴">
+        <a href="index.html">프로필</a>
+        <a href="gallery.html" class="is-current" aria-current="page">갤러리</a>
+      </nav>
+      <a class="header-contact" href="index.html#contact">캐스팅 문의 <span aria-hidden="true">↗</span></a>
+    </header>
 
-		<!-- Page Wrapper -->
-			<div id="page-wrapper">
-				<!-- Wrapper -->
-					<div id="wrapper">
-						<!-- Gallery page header -->
-							<header class="gallery-header">
-								<a href="index.html" class="gallery-back" aria-label="프로필로 돌아가기">
-									<span class="gallery-back-arrow">←</span>
-									<span class="gallery-back-label">프로필</span>
-								</a>
-								<div class="gallery-header-title">
-									<h1 class="major">Gallery</h1>
-								</div>
-							</header>
+    <main class="gallery-shell">
+      <div class="gallery-intro">
+        <h1>Gallery</h1>
+        <div class="gallery-intro-photo">
+          <img src="images/editorial/portrait-park.jpg" width="1204" height="1800" alt="나무가 우거진 공원에서 한 팔을 뻗은 이주호" />
+        </div>
+      </div>
 
-						<!-- Gallery sections -->
-							<section class="panel gallery-collection" id="filmography">
-								<div class="gallery-toolbar">
-									<!-- <p>전체 사진을 톤과 장면별로 다시 묶었습니다. 필터를 눌러 원하는 결만 볼 수 있습니다.</p> -->
-									<div class="gallery-filters" data-gallery-filters></div>
-								</div>
-								<!-- JSON 위치: data/gallery.json -> sections -->
-								<div class="gallery-sections" data-gallery>
-									<p role="status" data-gallery-status hidden></p>
-								</div>
-							</section>
+      <section class="gallery-collection" id="filmography" aria-label="연기 영상과 사진">
+        <div class="gallery-toolbar">
+          <div class="gallery-filters" data-gallery-filters role="group" aria-label="갤러리 분류"></div>
+        </div>
+        <div class="gallery-sections" data-gallery>
+          <p role="status" data-gallery-status hidden></p>
+        </div>
+      </section>
+    </main>
 
-						<!-- 모달 -->
-						<div id="image-modal" class="modal media-modal" aria-hidden="true">
-							<button class="close-btn" type="button" aria-label="닫기">&times;</button>
-							<div class="media-modal-frame">
-								<button class="media-nav media-prev" type="button" aria-label="이전 영상">←</button>
-								<img class="modal-content" id="modal-img" src="" alt="">
-								<div class="media-player" data-media-player hidden>
-									<div class="media-player-header">
-										<span>Video</span>
-										<strong id="modal-video-title"></strong>
-										<small id="modal-video-count"></small>
-									</div>
-									<video class="modal-content modal-video" id="modal-video" controls controlslist="nodownload noplaybackrate" disablepictureinpicture playsinline preload="metadata" oncontextmenu="return false"></video>
-								</div>
-								<button class="media-nav media-next" type="button" aria-label="다음 영상">→</button>
-							</div>
-						</div>
-					</div>
-				</div>
+    <div id="image-modal" class="modal media-modal" role="dialog" aria-label="갤러리 미디어 보기" aria-modal="true" aria-hidden="true">
+      <button class="close-btn" type="button" aria-label="닫기">&times;</button>
+      <div class="media-modal-frame">
+        <button class="media-nav media-prev" type="button" aria-label="이전 영상">←</button>
+        <img class="modal-content" id="modal-img" alt="" />
+        <div class="media-player" data-media-player hidden>
+          <div class="media-player-header">
+            <span>Video</span>
+            <strong id="modal-video-title"></strong>
+            <small id="modal-video-count"></small>
+          </div>
+          <video class="modal-content modal-video" id="modal-video" controls controlslist="nodownload noplaybackrate" disablepictureinpicture playsinline preload="metadata"></video>
+        </div>
+        <button class="media-nav media-next" type="button" aria-label="다음 영상">→</button>
+      </div>
+    </div>
 
-		<!-- Scripts -->
-		<script vite-ignore src="assets/script/gallery.js?v=20261205-gallery"></script>
-	</body>
+    <script src="assets/script/gallery.js?v=20261205-video-placement"></script>
+  </body>
 </html>

@@ -152,8 +152,11 @@ document.addEventListener('DOMContentLoaded', function () {
   function renderGalleryCard(item, section, itemIndex) {
     const index = String(itemIndex + 1).padStart(2, '0');
     const sizeClass = item.size ? ` is-${escapeHtml(item.size)}` : '';
+    const { width, height } = item;
+    const hasDimensions = Number.isInteger(width) && width > 0 && Number.isInteger(height) && height > 0;
 
     if (item.type === 'video') {
+      const thumbStyle = hasDimensions ? ` style="--video-aspect-ratio: ${width} / ${height}"` : '';
       return `
         <a
           class="gallery-card gallery-video-card${sizeClass}"
@@ -163,7 +166,7 @@ document.addEventListener('DOMContentLoaded', function () {
           data-title="${escapeHtml(item.title || item.alt || `영상 ${index}`)}"
           aria-label="${escapeHtml(item.title || item.alt || `영상 ${index}`)} 재생"
         >
-          <span class="gallery-video-thumb">
+          <span class="gallery-video-thumb"${thumbStyle}>
             <img src="${escapeHtml(item.poster)}" alt="${escapeHtml(item.alt)}" loading="lazy" />
             <span class="gallery-play-button" aria-hidden="true"></span>
             ${item.duration ? `<span class="gallery-video-duration">${escapeHtml(item.duration)}</span>` : ''}
@@ -176,19 +179,39 @@ document.addEventListener('DOMContentLoaded', function () {
       `;
     }
 
-    const dimensions = Number.isInteger(item.width) && Number.isInteger(item.height)
-      ? ` width="${item.width}" height="${item.height}"`
+    const dimensions = hasDimensions ? ` width="${width}" height="${height}"` : '';
+    const wideCrop = item.crop === 'top-half';
+    const cropHeight = wideCrop ? height / 2 : item.cropHeight;
+    const cropPosition = Number.isFinite(item.cropPosition) ? Math.min(100, Math.max(0, item.cropPosition)) : 0;
+    const cropAttributes = hasDimensions && Number.isFinite(cropHeight) && cropHeight > 0 && cropHeight < height
+      ? ` data-crop="${wideCrop ? 'top-half' : 'custom'}" style="--gallery-crop-ratio: ${width} / ${cropHeight}; --gallery-crop-position: ${cropPosition}%"`
       : '';
+    const alignment = item.align === 'center' ? ' data-align="center"' : '';
 
     return `
-      <a class="image gallery-card${sizeClass}" href="${escapeHtml(item.src)}" data-gallery-image>
+      <a class="image gallery-card${sizeClass}" href="${escapeHtml(item.src)}" data-gallery-image${cropAttributes}${alignment}>
         <img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.alt)}"${dimensions} loading="lazy" />
-        <span class="gallery-card-meta">
-          <span>${escapeHtml(section.kicker)}</span>
-          <strong>${index}</strong>
-        </span>
       </a>
     `;
+  }
+
+  function renderGalleryCards(section) {
+    const items = section.items || [];
+    const cards = items.map((item, index) => renderGalleryCard(item, section, index));
+    const { stackedRow } = section;
+    if (!Array.isArray(stackedRow) || stackedRow.length !== 6) return cards.join('');
+
+    const start = items.findIndex(item => item.src === stackedRow[0]);
+    if (start < 0 || !stackedRow.every((src, offset) => items[start + offset]?.src === src)) {
+      return cards.join('');
+    }
+
+    const end = start + stackedRow.length;
+    return [
+      ...cards.slice(0, start),
+      `<div class="gallery-video-stack">${cards.slice(start, end).join('')}</div>`,
+      ...cards.slice(end)
+    ].join('');
   }
 
   function renderGallery(data) {
@@ -223,7 +246,7 @@ document.addEventListener('DOMContentLoaded', function () {
           <span class="gallery-section-count">${Array.isArray(section.items) ? section.items.length : 0} ${section.id === 'videos' ? 'clips' : 'cuts'}</span>
         </div>
         <div class="gallery-masonry">
-          ${(section.items || []).map((item, itemIndex) => renderGalleryCard(item, section, itemIndex)).join('')}
+          ${renderGalleryCards(section)}
         </div>
       </section>
     `).join('');

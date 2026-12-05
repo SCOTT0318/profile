@@ -1,65 +1,37 @@
-@media (max-width: 1100px) {
-  .site-header { grid-template-columns: 1fr auto; height: 64px; padding: 0 22px; }
-  .site-header nav { display: none; }
-  .profile-sheet { grid-template-columns: 42% 58%; }
-  .profile-content { padding: 86px 26px 24px; }
-  .profile-intro { grid-template-columns: 1fr; grid-template-areas: "eyebrow" "name" "statement" "summary"; }
-  .name-lockup h1 { font-size: clamp(4rem, 9vw, 6rem); }
-  .profile-statement { margin-top: 18px; }
-  .profile-quickview { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+@media (max-width: 1060px) {
+  .profile-quickview { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); }
   .skills-block { grid-column: 1 / -1; }
-  .skill-groups { grid-template-columns: repeat(4, 1fr); }
-  .profile-media { grid-template-columns: 1fr; }
-  .profile-footer { grid-template-columns: 1fr auto; }
-  .profile-footer p { grid-column: 1 / -1; }
+  .skill-groups { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
-@media (max-width: 760px) {
-  .site-header { color: #fff; mix-blend-mode: difference; }
+@media (max-width: 720px) {
+  .site-header { min-height: 64px; gap: 12px; }
   .wordmark small { display: none; }
-  .header-contact { font-size: .56rem; }
-  .profile-sheet { display: block; }
-  .portrait-panel { position: relative; height: 68svh; min-height: 480px; }
-  .portrait-panel > img { object-position: center 22%; }
-  .portrait-index { left: 22px; }
-  .portrait-credit { right: 18px; }
-  .profile-content { min-height: 0; padding: 54px 22px 24px; }
-  .profile-intro { padding-bottom: 32px; }
-  .eyebrow { margin-bottom: 12px; }
-  .name-lockup { gap: 16px; }
-  .name-lockup h1 { font-size: clamp(4.6rem, 23vw, 7rem); }
-  .name-lockup p { font-size: .64rem; }
-  .profile-statement { max-width: 390px; margin-top: 28px; font-size: 1.55rem; }
-  .profile-summary { max-width: 500px; margin-top: 8px; font-size: .78rem; }
-  .profile-quickview { grid-template-columns: 1fr; gap: 28px; padding: 30px 0; }
+  .site-header nav { gap: 13px; }
+  .site-header nav a { font-size: .75rem; }
+  .header-contact { padding: 7px 8px; gap: 5px; font-size: .7rem; }
+
+  .profile-hero { grid-template-columns: minmax(0, 1fr); gap: 30px; padding-block: 40px 48px; }
+  .profile-intro { padding: 0; }
+  .eyebrow { margin-bottom: 15px; }
+  .profile-intro h1 { font-size: clamp(3.7rem, 13vw, 6.1rem); }
+  .profile-summary { margin-top: 20px; }
+  .hero-actions { margin-top: 20px; }
+  .portrait-primary { width: calc(100% * 5 / 6); }
+
+  .profile-media { grid-template-columns: minmax(0, 1fr); gap: 27px; }
+  .media-heading { margin-bottom: 12px; }
+  .gallery-preview { aspect-ratio: 16 / 9; }
+
+  .profile-quickview { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .skills-block { grid-column: auto; }
-  .block-heading { margin-bottom: 14px; }
-  .about-facts { gap-block: 8px; }
-  .about-facts dt, .experience .ex-year, .experience .ex-type { font-size: .59rem; }
-  .about-facts dd, .experience li { font-size: .69rem; }
-  .experience li { padding: 7px 0; }
-  .skill-groups { grid-template-columns: repeat(2, 1fr); gap: 14px 20px; }
-  .skill-group h3 { font-size: .55rem; }
-  .chips li { font-size: .66rem; }
-  .profile-media { gap: 10px; padding: 22px 0; }
-  .video-slider, .profile-media .gallery-card { height: auto; aspect-ratio: 16 / 10; }
-  .gallery-card-copy { width: 65%; padding: 20px; }
-  .gallery-preview-card:nth-child(3) { display: none; }
-  .gallery-preview { grid-template-columns: repeat(2, 1fr); }
-  .profile-footer { grid-template-columns: 1fr; gap: 18px; padding-top: 24px; }
-  .profile-footer p { grid-column: auto; font-size: .9rem; }
-  .contact-links { flex-wrap: wrap; gap: 16px 24px; }
-  .contact-links strong { font-size: .68rem; }
-  .profile-footer small { margin-top: 10px; }
+  .skill-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (max-width: 420px) {
-  .portrait-panel { height: 62svh; min-height: 430px; }
-  .profile-content { padding-inline: 18px; }
-  .name-lockup h1 { font-size: clamp(3.65rem, 19vw, 4.75rem); }
-  .profile-statement { font-size: 1.35rem; }
-  .video-slider { aspect-ratio: 4 / 3; }
-  .profile-media .gallery-card { aspect-ratio: 4 / 3; }
-  .gallery-card-copy { width: 72%; padding: 18px; }
-  .gallery-card-copy h2 { font-size: 2rem; }
+@media (max-width: 380px) {
+  .site-header { gap: 8px; }
+  .wordmark { font-size: 1.08rem; }
+  .site-header nav { gap: 8px; }
+  .header-contact { padding-inline: 6px; }
+  .header-contact span { display: none; }
 }

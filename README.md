@@ -1,6 +1,6 @@
 [이주호 포트폴리오](https://scott0318.github.io/profile/)
 
-## Local preview
+## Local development
 
 ```sh
 npm ci
@@ -9,11 +9,9 @@ npm run dev
 
 Open [Profile](http://localhost:5173/) or [Gallery](http://localhost:5173/gallery.html).
 
-## Deployment
+## GitHub Pages
 
-GitHub Pages serves the repository root from `main`.
-
-To connect the repository to Vercel, import `SCOTT0318/profile` and select the Vite framework preset. Use `main` as the production branch. The `npm run build` command creates both pages and their media in `dist`. Run `npm run preview` to check that build locally.
+GitHub Pages publishes the static files directly from the repository root on `main`. Keep page and media URLs relative so they resolve under `/profile/`. Vite is the local development server.
 
 ## Gallery data
 

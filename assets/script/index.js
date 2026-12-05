@@ -85,22 +85,19 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!previewRoot || !Array.isArray(data.sections)) return;
 
     const preferred = [
-      'images/editorial/editorial-05.webp',
-      'images/editorial/editorial-02.webp',
-      'images/editorial/editorial-11.webp',
-      'images/stills/still-06.webp',
-      'images/editorial/editorial-14.webp',
-      'images/stills/still-01.webp'
+      'images/editorial/screen-black-suit-closeup.jpg',
+      'images/editorial/portrait-dog.jpg',
+      'images/editorial/portrait-blue-hanbok.jpg'
     ];
     const excluded = new Set(['images/profile/profile-intense-01.webp', 'images/profile/profile-smile-02.webp']);
-    const allItems = data.sections.flatMap(section => section.items || []);
+    const photos = data.sections.flatMap(section => section.items || [])
+      .filter(item => item.type !== 'video' && !excluded.has(item.src));
     const selected = preferred
-      .map(src => allItems.find(item => item.src === src))
+      .map(src => photos.find(item => item.src === src))
       .filter(Boolean)
-      .concat(allItems)
-      .filter(item => !excluded.has(item.src))
+      .concat(photos)
       .filter((item, index, items) => items.findIndex(candidate => candidate.src === item.src) === index)
-      .slice(0, 6);
+      .slice(0, 3);
 
     previewRoot.innerHTML = selected.map((item, index) => `
       <a class="gallery-preview-card is-${index + 1}" href="${escapeHtml(item.src)}" data-gallery-image>
@@ -114,10 +111,12 @@ document.addEventListener('DOMContentLoaded', function () {
     const modalImg = document.getElementById('modal-img');
     const closeBtn = document.querySelector('.close-btn');
 
-    function openModal(src) {
+    function openModal(src, alt) {
       if (!modal || !modalImg) return;
       modalImg.src = src;
+      modalImg.alt = alt || '확대 이미지';
       modal.style.display = 'flex';
+      modal.setAttribute('aria-hidden', 'false');
       setTimeout(() => modal.classList.add('open'), 10);
       document.body.style.overflow = 'hidden';
     }
@@ -125,6 +124,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function closeModal() {
       if (!modal) return;
       modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
       setTimeout(() => {
         modal.style.display = 'none';
@@ -136,12 +136,12 @@ document.addEventListener('DOMContentLoaded', function () {
       const galleryImage = event.target.closest('[data-gallery-image]');
       if (galleryImage) {
         event.preventDefault();
-        openModal(galleryImage.href);
+        openModal(galleryImage.href, galleryImage.querySelector('img')?.alt);
         return;
       }
 
-      const standaloneImage = event.target.closest('.portrait-panel > img');
-      if (standaloneImage) openModal(standaloneImage.currentSrc || standaloneImage.src);
+      const portrait = event.target.closest('.portrait-primary')?.querySelector('img');
+      if (portrait) openModal(portrait.currentSrc || portrait.src, portrait.alt);
     });
 
     if (closeBtn) closeBtn.addEventListener('click', closeModal);

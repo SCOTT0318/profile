@@ -1,4 +1,16 @@
 node_modules/
 dist/
-.vercel/
 .DS_Store
+
+# Original media kept locally for the published gallery photos and clips.
+/images/videos/*.mp4
+/images/editorial/17-편집.jpg
+/images/editorial/1732550805787-2.jpg
+/images/editorial/20-편집.jpg
+/images/editorial/39-편집.jpg
+/images/editorial/58-편집.jpg
+/images/editorial/61-편집.jpg
+/images/editorial/63-편집 (1).jpg
+/images/editorial/GB__0351.jpg
+/images/editorial/V20261122_191422000_FFC263B2-AE4D-440D-848D-10BC9CE49C48(1).jpg
+/images/editorial/내 영상 1_1.jpg
