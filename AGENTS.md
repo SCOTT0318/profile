@@ -2,7 +2,7 @@
 
 ## Project Structure & Module Organization
 
-This repository is a static actor portfolio with no package manager or compilation step.
+This repository is a static actor portfolio that uses Vite for local development and production builds.
 
 - `index.html` is the main profile page; `gallery.html` is the full gallery.
 - `assets/css/` contains shared, gallery, and mobile styles.
@@ -14,13 +14,16 @@ Keep content in JSON when an existing `data-*` binding supports it. Keep page st
 
 ## Build, Test, and Development Commands
 
-Run a local server from the repository root:
+From the repository root, install dependencies and start Vite.
 
 ```sh
-python3 -m http.server 8000
+npm ci
+npm run dev
 ```
 
-Open `http://localhost:8000/`; do not rely on `file://`, because the pages fetch JSON data. Useful pre-commit checks are:
+Open `http://localhost:5173/` to verify the profile and gallery. Both pages also have fallback content for opening the HTML files directly. Run `npm run build` to generate `dist/` and `npm run preview` to serve that build.
+
+Run these checks before committing.
 
 ```sh
 node --check assets/script/index.js
@@ -29,7 +32,7 @@ python3 -m json.tool data/profile.json >/dev/null
 python3 -m json.tool data/gallery.json >/dev/null
 ```
 
-There is currently no build command, dependency installation, linter, or automated test runner.
+There is currently no linter or automated test runner.
 
 ## Coding Style & Naming Conventions
 

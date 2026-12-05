@@ -23,7 +23,7 @@
     <!-- Keep the fallback content in sync with the JSON used by the profile renderer. -->
     <main class="profile-sheet" id="top">
       <section class="portrait-panel" aria-labelledby="profile-name">
-        <img src="images/profile/profile-intense-01.webp" data-profile-src="heroImage" alt="배우 이주호 프로필 사진" />
+        <img vite-ignore src="images/profile/profile-intense-01.webp" data-profile-src="heroImage" alt="배우 이주호 프로필 사진" />
         <div class="portrait-shade"></div>
         <div class="portrait-index" aria-hidden="true">01 <span>/</span> 02</div>
         <div class="portrait-credit">ACTOR PROFILE · SEOUL</div>
@@ -129,9 +129,9 @@
         <div class="profile-media">
           <section class="reel-card" id="showreel" aria-labelledby="reel-title">
             <div class="video-slider">
-              <div class="video-slide active"><video src="videos/optimized/reel-01.mp4" muted playsinline preload="metadata"></video></div>
-              <div class="video-slide"><video src="videos/optimized/reel-02.mp4" muted playsinline preload="metadata"></video></div>
-              <div class="video-slide"><video src="videos/optimized/reel-03.mp4" muted playsinline preload="metadata"></video></div>
+              <div class="video-slide active"><video vite-ignore src="videos/optimized/reel-01.mp4" muted playsinline preload="metadata"></video></div>
+              <div class="video-slide"><video vite-ignore src="videos/optimized/reel-02.mp4" muted playsinline preload="metadata"></video></div>
+              <div class="video-slide"><video vite-ignore src="videos/optimized/reel-03.mp4" muted playsinline preload="metadata"></video></div>
               <div class="video-overlay">
                 <span>SELECTED SCENES</span>
                 <strong id="reel-title">SHOWREEL</strong>
@@ -153,13 +153,13 @@
             </div>
             <div class="gallery-preview" data-gallery-preview>
               <a class="gallery-preview-card" href="images/editorial/editorial-05.webp" data-gallery-image>
-                <img src="images/editorial/editorial-05.webp" alt="푸른 톤의 실내 포트레이트" loading="lazy" />
+                <img vite-ignore src="images/editorial/editorial-05.webp" alt="푸른 톤의 실내 포트레이트" loading="lazy" />
               </a>
               <a class="gallery-preview-card" href="images/editorial/editorial-02.webp" data-gallery-image>
-                <img src="images/editorial/editorial-02.webp" alt="잔디 위에 누워 웃는 커플 장면" loading="lazy" />
+                <img vite-ignore src="images/editorial/editorial-02.webp" alt="잔디 위에 누워 웃는 커플 장면" loading="lazy" />
               </a>
               <a class="gallery-preview-card" href="images/editorial/editorial-11.webp" data-gallery-image>
-                <img src="images/editorial/editorial-11.webp" alt="강한 조명 아래 붉은 톤의 투샷" loading="lazy" />
+                <img vite-ignore src="images/editorial/editorial-11.webp" alt="강한 조명 아래 붉은 톤의 투샷" loading="lazy" />
               </a>
             </div>
           </section>
@@ -180,6 +180,6 @@
       <button class="close-btn" type="button" aria-label="닫기">×</button>
       <img class="modal-content" id="modal-img" src="" alt="확대 이미지" />
     </div>
-    <script src="assets/script/index.js?v=20260908"></script>
+    <script vite-ignore src="assets/script/index.js?v=20260908"></script>
   </body>
 </html>
